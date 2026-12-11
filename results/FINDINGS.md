@@ -55,9 +55,20 @@ B = 4,000 draws. The ratio of the two standard errors is the **design effect**.
 |---|---|---|
 | design effect across the eight comparisons | **3.18** | 2.18 – 5.19 |
 
-Per-model iid SE is 0.049–0.055 days; day-block SE is 0.171–0.202 days. **The mid-semester
-deck's "0.05-day noise floor" is the iid scale.** It was roughly 3.5× too small, in addition
-to being used inconsistently (a 0.08-day gap was called "inside" a 0.05-day floor).
+Per-model iid SE is 0.049–0.055 days; day-block SE is 0.171–0.202 days.
+
+**On the deck's "0.05-day noise floor" (slide 21).** The deck does not say how that number
+was obtained, so what follows is what the data can and cannot support. 0.05 sits inside the
+*per-model* iid SE range above, which is the natural thing to compute — but it was applied to
+a *paired difference*, and that is a different quantity with a different scale. Pairing is far
+more precise, because both models score the same rows: the paired iid SE for forest-vs-boosting
+is **0.0096**, five times smaller. Day-level clustering then pushes it back up to **0.0501**,
+which lands almost exactly on the deck's figure by a route the deck did not take.
+
+Two things are wrong regardless of its provenance. A standard error is not a decision
+threshold — the 95% half-width is ±0.098, about twice 0.05. And a 0.08-day gap was described
+as "near" a 0.05-day floor it actually exceeds. The defensible statement is the interval:
++0.079 d, 95% CI [−0.018, +0.178], which covers zero.
 
 ### Result 2 — the paired comparisons
 
@@ -663,7 +674,7 @@ zero" should not be presented until it is.
 
 | Mid-semester claim | Status after these analyses |
 |---|---|
-| The two tree models are tied, 0.08 apart, "near our 0.05-day noise floor" | **Conclusion holds, reasoning replaced.** Difference +0.079 d, 95% CI [−0.018, +0.178]. The 0.05-day floor was the iid scale and was ~3.5× too small. |
+| The two tree models are tied, 0.08 apart, "near our 0.05-day noise floor" (slide 21) | **Conclusion holds, reasoning replaced.** Difference +0.079 d, 95% CI [−0.018, +0.178]. The deck never said where 0.05 came from; it happens to sit almost exactly on the day-block *standard error* for this comparison (0.0501). But an SE is not a decision threshold — the 95% half-width is ±0.098, twice that. The iid SE is 0.0096, five times smaller; computed that way the floor would have made the two models look clearly different. |
 | The same seven columns help the forest and hurt XGBoost | **Confirmed statistically.** +0.355 [+0.294, +0.412] and −0.417 [−0.478, −0.360]. |
 | Hypothesis: the cause is encoding, not model class — untested | **Tested and confirmed.** Encoding main effect +0.349 d vs model class +0.163 d; the sign tracks encoding. |
 | "73 of 73 neighbourhoods where we are optimistic" | **Correct, on the day scale, at ≥2,000 test rows.** On the log scale and 206 neighbourhoods: 186 of 206, 170 significant after BH. |
