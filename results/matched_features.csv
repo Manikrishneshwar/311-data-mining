@@ -1,0 +1,7 @@
+feature_set,model,MAE,diff_vs_type_median,ci_lo,ci_hi,verdict
+Baltimore set A (full),Median of each request type,11.915236613847618,0.0,0.0,0.0,reference
+Baltimore set A (full),Random forest,10.843375471735731,-1.0718611421118924,-1.1368038736113915,-0.9931824908726582,beats the type median
+Baltimore set A (full),Gradient boosting,10.409370703012305,-1.5058659108353165,-1.5796334465154147,-1.429685365064045,beats the type median
+Louisville-matched,Median of each request type,11.915236613847618,0.0,0.0,0.0,reference
+Louisville-matched,Random forest,12.01554761119655,0.10031099734892554,0.03205249992334099,0.16599087381402916,loses to the type median
+Louisville-matched,Gradient boosting,11.798344933083216,-0.11689168076440384,-0.17002356453910697,-0.06371115288801596,beats the type median

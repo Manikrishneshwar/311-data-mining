@@ -578,6 +578,87 @@ random, changes which requests are present in the months that follow.
 
 ---
 
+## 9. External validation, and what the tree advantage actually rests on
+*Report §5, §6 and §8. `notebooks/06_louisville.ipynb` (Mani) repeats the whole analysis on
+Louisville Metro 311; `src/run_10_matched_features.py` is the controlled comparison the two
+notebooks leave undone.*
+
+### Mani's result
+
+Louisville Metro publishes a comparable 311 feed (96,313 cleaned 2024 requests, 120,731 in
+2025). Run through the same protocol — train 2024, tune on Oct–Dec, score 2025 once — the
+headline Baltimore finding **reverses**:
+
+| | Baltimore 2025 MAE | Louisville 2025 MAE |
+|---|---|---|
+| Median of each request type | 11.915 | 20.251 |
+| Linear regression | 11.590 | 20.236 (interval covers 0 vs the type median) |
+| Random forest, set B | 10.489 | 20.405 — **+0.154 worse** than the type median |
+| Gradient boosting, set A | 10.409 | 20.885 — **+0.634 worse** |
+
+In Baltimore the trees beat the lookup table by ~1.5 days. In Louisville every tree is
+*worse* than it. Louisville is also a harder and dirtier problem: ~10% of non-information
+requests were still open and dropped, and **6% of closed requests exceeded 365 days** against
+well under 1% in Baltimore, so the censoring concern from the proposal feedback bites much
+harder there.
+
+### Result 16 — the reversal is the deadline column, not the city
+
+That notebook records the reason the comparison is not clean: *"Baltimore also used the city
+deadline and the filing hour. Louisville does not publish a deadline... so those two columns
+are absent rather than filled in."* Louisville's trees therefore ran without `sla_days`, the
+most informative Baltimore feature. Two explanations fit equally well — the cities differ, or
+the feature sets differ — and they have opposite implications.
+
+Refitting **Baltimore** on the Louisville-matched set (request type, month, weekday only),
+with paired day-block intervals:
+
+| Feature set | Random forest | Gradient boosting |
+|---|---|---|
+| Baltimore set A (full) | **−1.072** [−1.137, −0.993] beats | **−1.506** [−1.580, −1.430] beats |
+| Louisville-matched | **+0.100** [+0.032, +0.166] **loses** | −0.117 [−0.170, −0.064] barely beats |
+
+**Remove the deadline and the filing hour, and Baltimore becomes Louisville.** 92% of the
+boosting advantage disappears (−1.506 → −0.117) and the random forest flips sign and loses to
+the lookup table, exactly as in Louisville — Baltimore-matched RF at +0.100 [+0.032, +0.166]
+against Louisville RF B at +0.154 [+0.088, +0.219], intervals substantially overlapping.
+
+So the external-validation claim has to be restated. It is **not** "trees fail in Louisville".
+It is:
+
+> The entire measured advantage of the tree models over a per-request-type lookup table is
+> carried by one administrative column — the deadline the city itself attaches to the request
+> — plus the hour of filing. Louisville does not publish a deadline, so there is nothing there
+> for a tree to find beyond what the type median already encodes.
+
+A residual city difference remains and should not be denied: Louisville's boosting is +0.634
+where Baltimore-matched boosting is −0.117, a gap of ~0.75 days. But it is an order of
+magnitude smaller than the deadline effect, and for the random forest it nearly vanishes.
+
+This is a direct, mechanistic answer to the mid-semester presentation feedback, which
+suggested that *"nonlinear relationships and interactions among predictors may contain useful
+information that a simple linear model does not capture."* They do — but the useful
+information is almost all **one feature**, and what the trees extract from it beyond the
+linear model, not a rich web of interactions among many predictors.
+
+It also explains Result 12. If every one of the seven configurations is mostly re-expressing
+the same thin signal from the same single column, there is little real difference between them
+for a validation scheme to detect — which is why their ordering does not survive a change of
+year.
+
+### A caveat on Mani's intervals
+
+`notebooks/05_group_error.ipynb` and `06_louisville.ipynb` use the iid normal interval,
+`mean ± 1.96·sd/√n`. Section 1 measured a **design effect of about 3.2** on the Baltimore test
+set from day-level clustering, so those half-widths are roughly 3.2× too narrow. Widening
+Louisville's by that factor: RF A (+0.497), GB A (+0.634) and GB B (+0.691) all survive, but
+**RF B (+0.154 [+0.088, +0.219]) becomes [−0.057, +0.365] and no longer excludes zero.** The
+design effect was measured on Baltimore, not Louisville, so this needs recomputing on
+Louisville rows rather than scaling — but the claim "each paired interval lies entirely above
+zero" should not be presented until it is.
+
+---
+
 ## Summary of what changed from the mid-semester position
 
 | Mid-semester claim | Status after these analyses |
@@ -593,3 +674,5 @@ random, changes which requests are present in the months that follow.
 | Drift is the city changing, no model class fixes it | **Supported**, and recalibration significantly reduces drift while significantly worsening MAE. |
 | Implicitly: the Sep–Nov drift is a season | **Refuted.** 2024's autumn residual is *below* its first half (−0.037 vs +0.255 in 2025). The drift is a 2025 event, and it does **not** explain the ranking reversal, which sits in June–August. |
 | Recalibration is a reasonable default | **No.** On 2024, a year without drift, it significantly worsens both MAE *and* month-to-month stability. It needs a drift detector in front of it. |
+| Trees beat the lookup table by ~1.5 days because they capture nonlinearity and interactions | **Restated.** 92% of that advantage is carried by one column — the city's own deadline — plus the filing hour. Strip those two and the forest *loses* to the lookup table (+0.100 [+0.032, +0.166]). |
+| The result does not replicate on a second city (Louisville) | **True but confounded.** Louisville publishes no deadline. Baltimore without a deadline reproduces Louisville's reversal, so it is a feature-availability finding, not a city finding. |
