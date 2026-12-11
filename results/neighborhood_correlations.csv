@@ -1,0 +1,25 @@
+target,characteristic,spearman_rho,ci_lo,ci_hi,significant_95
+neighbourhood-specific error (days),volume,-0.06668053141821716,-0.20755812868530274,0.07459859256255691,False
+neighbourhood-specific error (days),median_resolution_days,0.36653316723120793,0.2389685367986704,0.4902970411237935,True
+neighbourhood-specific error (days),mean_resolution_days,0.45958055781486473,0.3457781945629224,0.5589368396106075,True
+neighbourhood-specific error (days),mean_city_deadline_days,0.28858871535106234,0.1428290681248138,0.4198853877600064,True
+neighbourhood-specific error (days),share_slow_types,0.054961271436268604,-0.1017790772963167,0.1961390727127743,False
+neighbourhood-specific error (days),n_distinct_types,-0.056574409113861815,-0.20272431681926065,0.08917672046607619,False
+neighbourhood-specific error (days),share_filed_by_phone,0.19875629317711496,0.06042265698724607,0.3414882285961737,True
+neighbourhood-specific error (days),share_missing_coords,-0.08749996151112005,-0.16048391639567333,-0.07693311819468483,True
+"same, after shrinkage",volume,-0.04871195086671887,-0.19568811700225272,0.1049654784847149,False
+"same, after shrinkage",median_resolution_days,0.3778006568584048,0.245992116054842,0.5037127753826737,True
+"same, after shrinkage",mean_resolution_days,0.4600349363561175,0.342216298688614,0.5634493600974558,True
+"same, after shrinkage",mean_city_deadline_days,0.301568017790773,0.1603397987941718,0.43635496667417795,True
+"same, after shrinkage",share_slow_types,0.06467893214179081,-0.07189014356896314,0.19797694202744387,False
+"same, after shrinkage",n_distinct_types,-0.038071680746950706,-0.182166091895986,0.11020602917110324,False
+"same, after shrinkage",share_filed_by_phone,0.19243205771019295,0.050208561079962175,0.31868477389437805,True
+"same, after shrinkage",share_missing_coords,-0.09572143440478234,-0.18291384141569147,-0.0875039045564807,True
+optimism (mean log residual),volume,-0.15002484673304134,-0.2877487092921492,0.007801464206907374,False
+optimism (mean log residual),median_resolution_days,0.2539420083943347,0.10096494995716968,0.3899898404572638,True
+optimism (mean log residual),mean_resolution_days,0.5118436992727884,0.3939749610190696,0.6231431187492705,True
+optimism (mean log residual),mean_city_deadline_days,-0.37305095972023466,-0.491466115477316,-0.24484430947178415,True
+optimism (mean log residual),share_slow_types,0.1686712173158034,0.02432060010896843,0.3022210458086565,True
+optimism (mean log residual),n_distinct_types,-0.031536338582771606,-0.18428336191209502,0.10948633820638197,False
+optimism (mean log residual),share_filed_by_phone,0.19043745946112903,0.05383504290641948,0.3262156782658854,True
+optimism (mean log residual),share_missing_coords,-0.11686236470277107,-0.2303772855242891,-0.11217037214946078,True

@@ -1,0 +1,109 @@
+model,variant,month,month_num,n,thin_month,MAE,mean_log_residual
+Linear regression,raw,Jan,1,43276,False,8.891622782975784,0.028733613356818975
+Linear regression,raw,Feb,2,36270,False,10.541592077880829,0.05126207160105498
+Linear regression,raw,Mar,3,39759,False,10.713555843287018,0.0678761115353751
+Linear regression,raw,Apr,4,3085,True,30.849064133103504,0.2483117621054806
+Linear regression,raw,May,5,11140,True,13.192001387518125,0.005161214955863442
+Linear regression,raw,Jun,6,46829,False,8.415088731035507,0.030992871199883424
+Linear regression,raw,Jul,7,49226,False,9.511839227965904,0.09312284998773097
+Linear regression,raw,Aug,8,51860,False,11.681515543797333,0.1089990178449145
+Linear regression,raw,Sep,9,44008,False,14.90171645311207,0.29837588761312894
+Linear regression,raw,Oct,10,42162,False,15.092027513346032,0.2705283561962416
+Linear regression,raw,Nov,11,32783,False,14.495144414742857,0.2704786783872164
+Linear regression,raw,Dec,12,33901,False,10.703925670036716,0.2082364811719997
+Linear regression,recalibrated (1-month lag),Jan,1,43276,False,8.891622782975784,0.028733613356818975
+Linear regression,recalibrated (1-month lag),Feb,2,36270,False,10.531901368138547,0.022528458244236025
+Linear regression,recalibrated (1-month lag),Mar,3,39759,False,10.667400138571441,0.028870364060958203
+Linear regression,recalibrated (1-month lag),Apr,4,3085,True,30.718300199951575,0.19968481849762723
+Linear regression,recalibrated (1-month lag),May,5,11140,True,13.175940469355059,-0.0484990456310337
+Linear regression,recalibrated (1-month lag),Jun,6,46829,False,8.444339754999653,-0.018621262162197498
+Linear regression,recalibrated (1-month lag),Jul,7,49226,False,9.611673196345793,0.04834360196984438
+Linear regression,recalibrated (1-month lag),Aug,8,51860,False,11.85318049418331,0.05385427490981842
+Linear regression,recalibrated (1-month lag),Sep,9,44008,False,15.07658847895614,0.23330777529210248
+Linear regression,recalibrated (1-month lag),Oct,10,42162,False,15.35360128103062,0.1739121906231175
+Linear regression,recalibrated (1-month lag),Nov,11,32783,False,14.726967020724326,0.15391641218965693
+Linear regression,recalibrated (1-month lag),Dec,12,33901,False,10.785014557644525,0.0790721496773769
+Linear regression,recalibrated (2-month lag),Jan,1,43276,False,8.891622782975784,0.028733613356818975
+Linear regression,recalibrated (2-month lag),Feb,2,36270,False,10.541592077880829,0.05126207160105498
+Linear regression,recalibrated (2-month lag),Mar,3,39759,False,10.677844984925771,0.03914249817855614
+Linear regression,recalibrated (2-month lag),Apr,4,3085,True,30.74231957833016,0.20930601463106369
+Linear regression,recalibrated (2-month lag),May,5,11140,True,13.175794414110824,-0.043465728651989874
+Linear regression,recalibrated (2-month lag),Jun,6,46829,False,8.449339630283479,-0.02266738938701373
+Linear regression,recalibrated (2-month lag),Jul,7,49226,False,9.625083588631172,0.04350871662565007
+Linear regression,recalibrated (2-month lag),Aug,8,51860,False,11.816903030219446,0.06421976982702793
+Linear regression,recalibrated (2-month lag),Sep,9,44008,False,15.04458067461475,0.24323114467803292
+Linear regression,recalibrated (2-month lag),Oct,10,42162,False,15.244498722637099,0.20546024387521508
+Linear regression,recalibrated (2-month lag),Nov,11,32783,False,14.661062692049976,0.17386251281409232
+Linear regression,recalibrated (2-month lag),Dec,12,33901,False,10.764823450496884,0.0916742149744402
+Random forest (B),raw,Jan,1,43276,False,7.2184639251616085,0.0142868774287539
+Random forest (B),raw,Feb,2,36270,False,9.190672393384068,0.0423087893391286
+Random forest (B),raw,Mar,3,39759,False,9.245596787100792,0.04248542674180888
+Random forest (B),raw,Apr,4,3085,True,29.604493265968514,0.2500568009166327
+Random forest (B),raw,May,5,11140,True,12.034124308098683,0.0007967824365389933
+Random forest (B),raw,Jun,6,46829,False,7.873788008937455,-0.03547955510918596
+Random forest (B),raw,Jul,7,49226,False,8.238316329330733,0.06980110316865883
+Random forest (B),raw,Aug,8,51860,False,10.49629319679153,0.0616967689140652
+Random forest (B),raw,Sep,9,44008,False,13.469162144514009,0.2835396914845258
+Random forest (B),raw,Oct,10,42162,False,14.408694441446292,0.30011740820733857
+Random forest (B),raw,Nov,11,32783,False,13.919522749044143,0.28266534281544464
+Random forest (B),raw,Dec,12,33901,False,10.06876908472355,0.20557548205484621
+Random forest (B),recalibrated (1-month lag),Jan,1,43276,False,7.2184639251616085,0.0142868774287539
+Random forest (B),recalibrated (1-month lag),Feb,2,36270,False,9.162083977067704,0.0280219119103747
+Random forest (B),recalibrated (1-month lag),Mar,3,39759,False,9.21185017919778,0.015421605846516194
+Random forest (B),recalibrated (1-month lag),Apr,4,3085,True,29.523310607934096,0.21785365118473105
+Random forest (B),recalibrated (1-month lag),May,5,11140,True,12.021488594193462,-0.03689765346175613
+Random forest (B),recalibrated (1-month lag),Jun,6,46829,False,7.890383422671692,-0.07009573249206166
+Random forest (B),recalibrated (1-month lag),Jul,7,49226,False,8.21822501802193,0.05338481077555767
+Random forest (B),recalibrated (1-month lag),Aug,8,51860,False,10.493769584512604,0.03383408108904296
+Random forest (B),recalibrated (1-month lag),Sep,9,44008,False,13.454265126354692,0.24944262235844036
+Random forest (B),recalibrated (1-month lag),Oct,10,42162,False,14.465623245841766,0.23229051964572697
+Random forest (B),recalibrated (1-month lag),Nov,11,32783,False,14.073918440495529,0.1881969056518904
+Random forest (B),recalibrated (1-month lag),Dec,12,33901,False,10.226103179143934,0.0956982287683695
+Random forest (B),recalibrated (2-month lag),Jan,1,43276,False,7.2184639251616085,0.0142868774287539
+Random forest (B),recalibrated (2-month lag),Feb,2,36270,False,9.190672393384068,0.0423087893391286
+Random forest (B),recalibrated (2-month lag),Mar,3,39759,False,9.215634997976878,0.028198549313054985
+Random forest (B),recalibrated (2-month lag),Apr,4,3085,True,29.529182529134612,0.22299298002134002
+Random forest (B),recalibrated (2-month lag),May,5,11140,True,12.014622629006812,-0.031406367295362635
+Random forest (B),recalibrated (2-month lag),Jun,6,46829,False,7.897485514608588,-0.07317399100748109
+Random forest (B),recalibrated (2-month lag),Jul,7,49226,False,8.235011016170306,0.03518492578578313
+Random forest (B),recalibrated (2-month lag),Aug,8,51860,False,10.484240497142206,0.04528047652096402
+Random forest (B),recalibrated (2-month lag),Sep,9,44008,False,13.448271266075663,0.2556770036595036
+Random forest (B),recalibrated (2-month lag),Oct,10,42162,False,14.390342667290744,0.26602033908125317
+Random forest (B),recalibrated (2-month lag),Nov,11,32783,False,13.986508495064271,0.21483845425383305
+Random forest (B),recalibrated (2-month lag),Dec,12,33901,False,10.183932571949109,0.11110704489129196
+XGBoost (A),raw,Jan,1,43276,False,8.359687310216882,0.00913671941795787
+XGBoost (A),raw,Feb,2,36270,False,9.860688638451458,0.04339799460791327
+XGBoost (A),raw,Mar,3,39759,False,9.761599350041825,0.05875694362742657
+XGBoost (A),raw,Apr,4,3085,True,30.34934647476368,0.24020673552185406
+XGBoost (A),raw,May,5,11140,True,12.482389087210446,-0.020754669742733066
+XGBoost (A),raw,Jun,6,46829,False,7.319268611068093,0.0025417257853529345
+XGBoost (A),raw,Jul,7,49226,False,7.539776309438762,0.06464148141710062
+XGBoost (A),raw,Aug,8,51860,False,9.70085840290989,0.07255085516579347
+XGBoost (A),raw,Sep,9,44008,False,13.312756217891188,0.2859432948243838
+XGBoost (A),raw,Oct,10,42162,False,14.005142525849827,0.2799635085260266
+XGBoost (A),raw,Nov,11,32783,False,13.971782680947342,0.2859123396529488
+XGBoost (A),raw,Dec,12,33901,False,9.710102471357187,0.20935397755263055
+XGBoost (A),recalibrated (1-month lag),Jan,1,43276,False,8.359687310216882,0.00913671941795787
+XGBoost (A),recalibrated (1-month lag),Feb,2,36270,False,9.850524326002082,0.034261275189955365
+XGBoost (A),recalibrated (1-month lag),Mar,3,39759,False,9.745790514065447,0.033998364516464825
+XGBoost (A),recalibrated (1-month lag),Apr,4,3085,True,30.264495204013855,0.20411802796019765
+XGBoost (A),recalibrated (1-month lag),May,5,11140,True,12.470733192813439,-0.061988439125266956
+XGBoost (A),recalibrated (1-month lag),Jun,6,46829,False,7.284922322115112,-0.033520537479788066
+XGBoost (A),recalibrated (1-month lag),Jul,7,49226,False,7.559341577017701,0.03728260001613604
+XGBoost (A),recalibrated (1-month lag),Aug,8,51860,False,9.73782834718142,0.03719810104494599
+XGBoost (A),recalibrated (1-month lag),Sep,9,44008,False,13.369739009800133,0.24373629379848952
+XGBoost (A),recalibrated (1-month lag),Oct,10,42162,False,14.138983448825625,0.20479830211415037
+XGBoost (A),recalibrated (1-month lag),Nov,11,32783,False,14.230081194969046,0.18725868469099516
+XGBoost (A),recalibrated (1-month lag),Dec,12,33901,False,9.797898237003348,0.09536832427843529
+XGBoost (A),recalibrated (2-month lag),Jan,1,43276,False,8.359687310216882,0.00913671941795787
+XGBoost (A),recalibrated (2-month lag),Feb,2,36270,False,9.860688638451458,0.04339799460791327
+XGBoost (A),recalibrated (2-month lag),Mar,3,39759,False,9.750969526146692,0.04962022420946866
+XGBoost (A),recalibrated (2-month lag),Apr,4,3085,True,30.278639570654523,0.21544815641089224
+XGBoost (A),recalibrated (2-month lag),May,5,11140,True,12.465819404513976,-0.05684337730438943
+XGBoost (A),recalibrated (2-month lag),Jun,6,46829,False,7.287148532117303,-0.03869204359718093
+XGBoost (A),recalibrated (2-month lag),Jul,7,49226,False,7.574605575408323,0.02857921815195963
+XGBoost (A),recalibrated (2-month lag),Aug,8,51860,False,9.723281400114255,0.04519197376482892
+XGBoost (A),recalibrated (2-month lag),Sep,9,44008,False,13.353026469955049,0.25059054070353637
+XGBoost (A),recalibrated (2-month lag),Oct,10,42162,False,14.03953278855789,0.23775650750013225
+XGBoost (A),recalibrated (2-month lag),Nov,11,32783,False,14.136269207241677,0.21074713324107264
+XGBoost (A),recalibrated (2-month lag),Dec,12,33901,False,9.76297329966373,0.11070032259067687

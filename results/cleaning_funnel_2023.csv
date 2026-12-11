@@ -1,0 +1,11 @@
+step,rows,removed,pct_of_raw
+Raw data (2023),1025029,0,100.0
+Drop exact / ID duplicates,1025029,0,100.0
+Drop requests flagged as duplicates,1006028,19001,98.1
+Drop transferred requests,985531,20497,96.1
+Drop 311 call-center (ECC) requests,655473,330058,63.9
+Drop proactive / system-generated requests,497243,158230,48.5
+Keep closed requests only,487580,9663,47.6
+Drop closed requests with no CloseDate,487580,0,47.6
+Drop negative resolution times,486180,1400,47.4
+Drop resolution > 365 days,483406,2774,47.2

@@ -1,0 +1,36 @@
+scheme,config,valid_MAE,test_MAE_2025,n_folds
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),XGB A,8.389404984699636,10.409370703012305,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),XGB B,8.221247039443377,10.82628438562022,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),"XGB B, cat16 L10",8.261151472713413,10.46715802528156,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),"XGB B, cat8 L50",8.199426772187891,10.60779245849863,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),"XGB B, MAE obj",7.886253516231473,11.162102294009566,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),RF A,8.651085319364386,10.86806869040706,1
+mid-semester: Jan-Sep -> Oct-Dec (gap 0),RF B,8.45157607761572,10.486901340433171,1
+3-month gap: Jan-Jun -> Oct-Dec,XGB A,8.444420434474939,10.409370703012305,1
+3-month gap: Jan-Jun -> Oct-Dec,XGB B,8.39473648612057,10.82628438562022,1
+3-month gap: Jan-Jun -> Oct-Dec,"XGB B, cat16 L10",8.38484729409661,10.46715802528156,1
+3-month gap: Jan-Jun -> Oct-Dec,"XGB B, cat8 L50",8.393501212648543,10.60779245849863,1
+3-month gap: Jan-Jun -> Oct-Dec,"XGB B, MAE obj",8.187726444000663,11.162102294009566,1
+3-month gap: Jan-Jun -> Oct-Dec,RF A,8.674202698125399,10.86806869040706,1
+3-month gap: Jan-Jun -> Oct-Dec,RF B,8.488905755158136,10.486901340433171,1
+6-month gap: Jan-Mar -> Oct-Dec,XGB A,8.645131122203754,10.409370703012305,1
+6-month gap: Jan-Mar -> Oct-Dec,XGB B,8.76302581238842,10.82628438562022,1
+6-month gap: Jan-Mar -> Oct-Dec,"XGB B, cat16 L10",8.829052338027438,10.46715802528156,1
+6-month gap: Jan-Mar -> Oct-Dec,"XGB B, cat8 L50",8.93954368521109,10.60779245849863,1
+6-month gap: Jan-Mar -> Oct-Dec,"XGB B, MAE obj",8.64042823882944,11.162102294009566,1
+6-month gap: Jan-Mar -> Oct-Dec,RF A,8.696352103690579,10.86806869040706,1
+6-month gap: Jan-Mar -> Oct-Dec,RF B,8.581170336172326,10.486901340433171,1
+"rolling origin, 3 folds, no gap",XGB A,9.51564607022629,10.409370703012305,3
+"rolling origin, 3 folds, no gap",XGB B,9.181194802097101,10.82628438562022,3
+"rolling origin, 3 folds, no gap","XGB B, cat16 L10",9.19509858184378,10.46715802528156,3
+"rolling origin, 3 folds, no gap","XGB B, cat8 L50",9.236062279106255,10.60779245849863,3
+"rolling origin, 3 folds, no gap","XGB B, MAE obj",9.247117314139551,11.162102294009566,3
+"rolling origin, 3 folds, no gap",RF A,9.264002425640582,10.86806869040706,3
+"rolling origin, 3 folds, no gap",RF B,8.961108312682951,10.486901340433171,3
+"rolling origin, 2 folds, 3-month embargo",XGB A,9.630182822153996,10.409370703012305,2
+"rolling origin, 2 folds, 3-month embargo",XGB B,9.61857628112029,10.82628438562022,2
+"rolling origin, 2 folds, 3-month embargo","XGB B, cat16 L10",9.66806850484473,10.46715802528156,2
+"rolling origin, 2 folds, 3-month embargo","XGB B, cat8 L50",9.683574938926839,10.60779245849863,2
+"rolling origin, 2 folds, 3-month embargo","XGB B, MAE obj",9.54592315576636,11.162102294009566,2
+"rolling origin, 2 folds, 3-month embargo",RF A,9.615992134287257,10.86806869040706,2
+"rolling origin, 2 folds, 3-month embargo",RF B,9.521203804415709,10.486901340433171,2
