@@ -1,0 +1,2 @@
+group,n,MAE_global_median,MAE_type_median,MAE_linear,diff_type_minus_global,ci_low_type_minus_global,ci_high_type_minus_global,diff_linear_minus_type,ci_low_linear_minus_type,ci_high_linear_minus_type,linear_vs_type
+2025 test set,120731,21.984146573788006,20.251128541965194,20.23563214361899,-1.7330180318228128,-1.8054063721307487,-1.6606296915148768,-0.0154963983462051,-0.04791160463826062,0.01691880794585042,interval covers 0
