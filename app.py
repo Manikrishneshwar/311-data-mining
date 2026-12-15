@@ -49,10 +49,11 @@ left, right = st.columns([1.15, 0.85], gap="large")
 
 with left:
     st.subheader("Request")
+    default_type = "HCD-Sanitation Property"
     request_type = st.selectbox(
         "Request type",
         types,
-        index=types.index("Other") if "Other" in types else 0,
+        index=types.index(default_type) if default_type in types else 0,
         help="Required. Types with at least 200 training rows keep their own level. Rare types are Other.",
     )
     sla_days = st.number_input(
@@ -81,7 +82,7 @@ with right:
     st.write(
         f"For a **{request_type}** request with a **{sla_days:.0f}-day** deadline, "
         f"filed on a **{META['weekdays'][weekday]}** in **{META['months'][month - 1]}** "
-        f"at **{hour:02d}:00**, the model expects it to stay open for **{days:.1f} days**."
+        f"at {hour:02d}:00, the model expects it to stay open about {days:.1f} days."
     )
     st.info(
         "Request type and the printed deadline are required because they carry almost all of "
