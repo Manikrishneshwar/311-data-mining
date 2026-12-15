@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy
+matplotlib
+seaborn
+pyarrow
+jupyter
+statsmodels>=0.14
+scikit-learn>=1.4
+xgboost==3.2.0
+streamlit>=1.32
