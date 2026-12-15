@@ -1,14 +1,16 @@
-"""Fit the best reported model and save it for the Streamlit dashboard.
+"""Fit the dashboard estimator and save it.
 
-Best 2025 score: gradient boosting on set A (deadline, request type, month,
-weekday, hour), 222 rounds. Same rows and settings as src/run_01_fit.py.
-The target is log(1 + days). The app converts predictions back to days.
+Same boosting settings as the reported set A model, plus council district.
+Neighborhood and coordinates are left out: on this model a neighborhood
+makes the estimate worse than a council district, and a free-typed address
+is not a closed list. The target is log(1 + days).
 """
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import xgboost as xgb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,37 +25,58 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
 
 
+def with_district(frame):
+    X = make_X(frame, "A", "category")
+    X.insert(4, "CouncilDistrict", frame["CouncilDistrict"].astype(str).astype("category"))
+    return X
+
+
 def main():
     df = load_analysis_frame()
-    train = make_splits(df)["train"]
-    y = train["log_resolution_days"].to_numpy()
-    X = make_X(train, "A", "category")
+    splits = make_splits(df)
+    train, tr_in, val = splits["train"], splits["tr_in"], splits["val"]
+    y_train = train["log_resolution_days"].to_numpy()
+    X_train = with_district(train)
 
-    cfg = dict(XGB_BEST["A"])
-    n_rounds = cfg.pop("rounds")
-    model = xgb.XGBRegressor(**{**XGB_BASE, "n_estimators": n_rounds}, **cfg)
-    model.fit(X, y, verbose=False)
+    fixed = {"max_depth": XGB_BEST["A"]["max_depth"],
+             "min_child_weight": XGB_BEST["A"]["min_child_weight"]}
+    probe = xgb.XGBRegressor(**XGB_BASE, early_stopping_rounds=100, **fixed)
+    probe.fit(with_district(tr_in), tr_in["log_resolution_days"].to_numpy(),
+              eval_set=[(with_district(val), val["log_resolution_days"].to_numpy())],
+              verbose=False)
+    n_rounds = int(probe.best_iteration) + 1
 
+    model = xgb.XGBRegressor(**{**XGB_BASE, "n_estimators": n_rounds}, **fixed)
+    model.fit(X_train, y_train, verbose=False)
     model.save_model(OUT / "xgb_set_a.json")
 
-    medians = (train.groupby("request_type", observed=True)["resolution_days"]
-               .median().round(2))
-    categories = {c: [str(v) for v in X[c].cat.categories] for c in X.columns if str(X[c].dtype) == "category"}
+    categories = {c: [str(v) for v in X_train[c].cat.categories]
+                  for c in X_train.columns if str(X_train[c].dtype) == "category"}
+    districts = sorted((d for d in categories["CouncilDistrict"] if d.isdigit()), key=int)
+    counts = pd.crosstab(train["request_type"].astype(str), train["CouncilDistrict"].astype(str))
+    counts = counts.reindex(columns=districts, fill_value=0)
+    shares = counts.div(counts.sum(axis=1).replace(0, np.nan), axis=0).fillna(0)
     meta = {
-        "model_name": "Gradient boosting, set A",
-        "test_mae_days": 10.41,
-        "n_rounds": n_rounds,
-        "feature_order": list(X.columns),
+        "feature_order": list(X_train.columns),
         "categories": categories,
+        "districts": districts,
+        "district_share": {
+            request: {d: round(float(shares.loc[request, d]), 6) for d in districts}
+            for request in shares.index
+        },
         "weekdays": WEEKDAYS,
         "months": MONTHS,
-        "type_median_days": {str(k): float(v) for k, v in medians.items()},
-        "n_train": int(len(train)),
+        "request_types": sorted(categories["request_type"]),
     }
     (OUT / "dashboard_meta.json").write_text(json.dumps(meta), encoding="utf-8")
-    sample = np.expm1(model.predict(X.iloc[:1]))
-    print(f"saved {OUT / 'xgb_set_a.json'}")
-    print(f"types {len(meta['type_median_days'])} train {meta['n_train']} sample_days {float(sample[0]):.2f}")
+
+    blank = X_train.iloc[:1].copy()
+    blank["CouncilDistrict"] = pd.Categorical([pd.NA], categories=categories["CouncilDistrict"])
+    named = X_train.iloc[:1].copy()
+    named["CouncilDistrict"] = pd.Categorical(["1"], categories=categories["CouncilDistrict"])
+    print(f"saved rounds {n_rounds} districts {districts}")
+    print("blank", round(float(np.expm1(model.predict(blank)[0])), 2),
+          "district 1", round(float(np.expm1(model.predict(named)[0])), 2))
 
 
 if __name__ == "__main__":
